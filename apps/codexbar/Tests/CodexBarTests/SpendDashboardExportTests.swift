@@ -62,7 +62,7 @@ struct SpendDashboardExportTests {
     }
 
     @MainActor
-    @Test
+    @Test(.requiresPasteboard)
     func `copy writes JSON to the pasteboard`() throws {
         let now = Date(timeIntervalSince1970: 1_784_179_200)
         let model = SpendDashboardModel.build(
