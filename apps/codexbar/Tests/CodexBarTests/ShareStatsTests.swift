@@ -402,7 +402,10 @@ struct ShareStatsTests {
         #expect(sampledRGB.count > 1)
     }
 
-    @Test @MainActor
+    @Test(.enabled(
+        if: PasteboardAvailability.canCreatePasteboard,
+        "CI runners without a login session have no pasteboard service"))
+    @MainActor
     func `image exporter writes PNG and TIFF to an isolated pasteboard`() throws {
         let payload = try #require(ShareStatsBuilder.make(model: Self.dashboard))
         let pasteboard = NSPasteboard(name: .init("com.steipete.codexbar.tests.share-stats.\(UUID().uuidString)"))
@@ -576,4 +579,17 @@ struct ShareStatsTests {
                 modelHistoryCompleteness: .complete),
         ])
     }
+}
+
+/// A process without a login session (for example a CI runner started by a LaunchDaemon for a user that never
+/// logs in) has no pasteboard service (`com.apple.pboard`), so no pasteboard can be created there. Pasteboard
+/// assertions run wherever a pasteboard actually works.
+private enum PasteboardAvailability {
+    static let canCreatePasteboard: Bool = {
+        let pasteboard = NSPasteboard.withUniqueName()
+        defer { pasteboard.releaseGlobally() }
+        pasteboard.clearContents()
+        guard pasteboard.setString("probe", forType: .string) else { return false }
+        return pasteboard.string(forType: .string) == "probe"
+    }()
 }
