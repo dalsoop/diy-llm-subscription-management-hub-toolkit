@@ -176,6 +176,8 @@ public final class ProviderHTTPClient: ProviderHTTPTransport, @unchecked Sendabl
 
     static func defaultConfiguration() -> URLSessionConfiguration {
         let configuration = URLSessionConfiguration.default
+        // The default cache writes requests to disk with their cookies and tokens.
+        configuration.urlCache = nil
         configuration.timeoutIntervalForRequest = 30
         configuration.timeoutIntervalForResource = 90
         #if !os(Linux)
