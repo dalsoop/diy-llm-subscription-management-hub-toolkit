@@ -2,7 +2,7 @@
 
 ## Standalone integration and automation instructions versus toolkit execution
 
-The inherited OpenCodex instructions describe `dalsoop/opencodex`, feature PRs into `dev`, maintainer promotion to `main`/`preview`, fast Ubuntu PR checks, and manual/release-line cross-platform runs. The toolkit's existing root instructions instead select `dalsoop/diy-llm-subscription-management-hub-toolkit` and `main`; its active root CodexBar workflow runs macOS checks for matching PR paths. Nested workflows do not execute merely because they are committed under a component.
+The inherited OpenCodex instructions describe the former standalone repository, feature PRs into `dev`, maintainer promotion to `main`/`preview`, fast Ubuntu PR checks, and manual/release-line cross-platform runs. The toolkit's existing root instructions instead select `dalsoop/diy-llm-subscription-management-hub-toolkit` and `main`; its active root CodexBar workflow runs macOS checks for matching PR paths. Nested workflows do not execute merely because they are committed under a component.
 
 Following the inherited standalone policy literally can publish to the wrong repository, target a nonexistent integration line, or mistake a reference workflow for actual CI evidence. The legacy policy is not rewritten into a new toolkit branch/automation policy by assumption. Resolving all inherited maintainer, contributor, release, and workflow material is outside a documentation-only preservation change and needs a dedicated policy review. Current toolkit deliveries continue using the already-established root destination and actual root checks; no workflow or protection setting is changed here.
 

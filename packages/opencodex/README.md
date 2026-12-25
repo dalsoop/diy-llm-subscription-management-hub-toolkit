@@ -1,5 +1,5 @@
-> **dalsoop/opencodex:** independently maintained repository. Use the
-> [personal installation and update instructions](PERSONAL.md) for this version.
+> **Toolkit copy:** this directory is the copy of OpenCodex that the toolkit maintains. Run it from source
+> as the [toolkit README](../../README.md) describes.
 > The original project's package and release links below describe its distribution.
 
 <p align="center">
